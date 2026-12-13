@@ -46,3 +46,12 @@ alter table s change column id i tinyint; -- change column name and datatype
 
 delete from s;
 drop table s;
+start transaction;
+use clg;
+insert into s(id,s_name) values(23,"Vaishali");
+savepoint insert1;
+update s set s_name="Well" where id=25;
+savepoint update1;
+
+rollback to update1;
+commit;
