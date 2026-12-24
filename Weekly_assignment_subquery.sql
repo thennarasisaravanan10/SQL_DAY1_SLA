@@ -76,37 +76,56 @@ insert into Departments values
 (102, 'IT'),
 (103, 'Finance'),
 (104, 'Marketing');
-
+-- 1.find employees earning more than average salary.
+select * from employee;
+select avg(sal) from employee;
 select * from Employee where sal > (select avg(sal) from Employee);
 
-select * from employee;
+-- 2.Find second highest salary from Employees table.
+select max(sal) from employee;
 select max(sal) from Employee where sal < (select max(sal) from Employee);
 
+-- 3.Find students whose age is greater than average age of all students
+select * from stud;
+select avg(age) from Stud;
 select * from Stud where age > (select avg(age) from Stud);
 
+-- 4. Find customers who placed orders above average order amount.
+select * from customer;
+select avg(order_amt) from Orders;
+select Customer_id from Orders where order_amt ;
 select * from Customer where cust_id in (
     select Customer_id from Orders
     where order_amt > (select avg(order_amt) from Orders)
 );
 
+
+-- 5.. Find employees working in the same department as 'Ravi'.
+select dept_id from Employee where emp_name = 'Ravi';
 select * from Employee where dept_id in (
     select dept_id from Employee where emp_name = 'Ravi'
 );
-select * from Employee where dept_id in (
-    select dept_id  from Employee
-    where emp_name = 'Ravi'
-) and emp_name <> 'Ravi';
 
-select dept_id, avg(sal) as average_salary
-from employee
+-- 6. Find departments having highest average salary.
+select * from departments;
+
+alter table departments add column salary int;
+
+set sql_safe_updates=0;
+update departments set salary = 12000 where dept_id=101;
+update departments set salary = 25000 where dept_id=102;
+update departments set salary = 28000 where dept_id=103;
+update departments set salary = 25000 where dept_id=104;
+
+select avg(salary) from departments group by dept_id;
+select dept_id, avg(salary) as average_salary
+from departments
 group by dept_id
-having avg(sal) = (
+having avg(salary) = (
     select max(avg_salary)
     from (
-        select avg(sal) as avg_salary
-        from employee
+        select avg(salary) as avg_salary
+        from departments
         group by dept_id
     ) as temp
 );
-
-select * from employee;
